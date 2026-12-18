@@ -10,3 +10,6 @@ esphome/docs/diagrams/
 /config.ini
 # Config local del MCP de Fusion 360
 /.mcp.json
+
+# Log de Crashpad que dejan los programas basados en Chromium
+debug.log
