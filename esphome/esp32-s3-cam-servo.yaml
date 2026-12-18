@@ -128,7 +128,7 @@ logger:
   # Sin salida por UART: la placa va por OTA y el log se ve por la API. Para
   # depurar por cable (p. ej. si no conecta al WiFi) hay que volver a
   # comentarlo y flashear por USB.
-  baud_rate: 0
+  # baud_rate: 0
 
 # -----------------------------------------------------------------------------
 # Servos pan/tilt.
