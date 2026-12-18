@@ -28,9 +28,12 @@ URL propia guardada).
 | -------------- | ---------------------------------------------------------------- |
 | `IN` (x2, +/-) | Entrada del **panel solar** (dos tomas JST redundantes/en paralelo) — panel previsto: [`panel-solar-35w-sunpower.md`](panel-solar-35w-sunpower.md), con la caja USB quitada |
 | `BAT` (x2, +/-)| Salida a la **batería** Li-ion/LiPo 1S (dos tomas JST redundantes/en paralelo) |
-| `VCC`          | Salida auxiliar (tensión de batería, para alimentar lógica externa) |
-| `CH`           | Salida de **estado de carga** (indica si está cargando, normalmente drenaje abierto o nivel lógico) |
-| `GND` (x2)     | Masa común, junto a `VCC` y `CH` en el header de 4 pines          |
+| Tira de 4 pines (2,54 mm) | `VIN`, `GND`, `GND`, `BAT`, empezando por el lado de `SOLAR IN`; es la misma tira que en la foto del vendedor se lee al revés como `BAT`, `GND`, `GND`, `VCC` |
+| `VIN` (o `VCC`) | **Entrada del panel**, en paralelo con `IN`; ahí llega la tensión del panel, no es una salida de lógica a 3,7 V |
+| `GND` (x2)     | Masa común                                                       |
+| `BAT`          | El **+ de la batería**, en paralelo con las tomas `BAT`         |
+
+La tira no tiene pin de estado de carga (`CH`).
 
 Componentes visibles en el PCB: bobina de potencia, diodo Schottky, MOSFET de
 conmutación, condensador electrolítico de salida (47µF/50V), y un segundo chip
@@ -44,9 +47,9 @@ a las resistencias de sensado R1-R4 que fijan la corriente de carga.
   **TPS63020** (ver [`tps63020-buck-boost.md`](tps63020-buck-boost.md)) →
   3.3V al pin `3V3` de la placa ESP32-S3-CAM. Los servos cuelgan de la misma
   batería por un [TPS61088](tps61088-boost-converter.md) a 5V.
-- La salida `CH` (estado de carga) podría leerse desde un GPIO libre del
-  ESP32-S3 para exponer un sensor de diagnóstico "cargando/no cargando" en
-  Home Assistant, si se decide instrumentarlo — no implementado todavía.
+- El módulo no tiene pin de estado de carga. Para saber si el panel da
+  tensión está el divisor del panel al ADC, que se describe en
+  [`panel-solar-35w-sunpower.md`](panel-solar-35w-sunpower.md).
 - Al ser una celda 1S (3.0-4.2V), la tensión de batería no es directamente
   utilizable por la placa ESP32-S3-CAM (necesita 3.3V regulados en `3V3`, o
   5V en `5V`/USB): la celda pasa por encima y por debajo de 3.3V a lo largo
@@ -56,7 +59,9 @@ a las resistencias de sensado R1-R4 que fijan la corriente de carga.
 ---
 
 *Documento de referencia de hardware, generado a partir de la captura del
-vendedor en [`img/CN3791.webp`](img/CN3791.webp). Componente aún no cableado
+vendedor en [`img/CN3791.webp`](img/CN3791.webp); el orden de la tira se ha
+comprobado con la serigrafía del modelo de Fusion (proyecto cam, "CN3791").
+Componente aún no cableado
 en ningún YAML del proyecto.*
 
 *Documento generado con IA; revisar los valores antes de montar.*
